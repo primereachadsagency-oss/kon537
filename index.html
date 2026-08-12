@@ -1,262 +1,937 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Premium modern website for a neurologist highlighting expertise, services, patient care, and appointment booking."
-    />
-    <title>Dr. Arjun Mehta | Consultant Neurologist</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="#home" aria-label="Dr. Arjun Mehta home">
-        <span class="brand-mark">AM</span>
-        <span>
-          <strong>Dr. Arjun Mehta</strong>
-          <small>Consultant Neurologist</small>
+<head>
+
+<meta charset="UTF-8">
+<title>KON</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Join King Of Nifty's free Telegram channel for financial education, market basics, and wealth mindset learning.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --bg-deep: #0a1510;
+  --bg-card: #122a21;
+  --bg-card-light: #173529;
+  --gold: #d4af37;
+  --gold-light: #f6e27a;
+  --gold-glow: rgba(212, 175, 55, 0.35);
+  --text-primary: #eaf5f0;
+  --text-secondary: #a9cfc2;
+  --text-muted: #7aa99b;
+  --border-subtle: rgba(255,255,255,0.06);
+  --border-gold: rgba(212,175,55,0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-deep);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-primary);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ===== BG ===== */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-layer .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  animation: orbFloat 14s ease-in-out infinite alternate;
+}
+
+.bg-layer .orb:nth-child(1) {
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(212,175,55,0.2), transparent 70%);
+  top: -100px; left: 50%;
+  transform: translateX(-50%);
+  animation-duration: 15s;
+}
+
+.bg-layer .orb:nth-child(2) {
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(246,226,122,0.1), transparent 70%);
+  bottom: 5%; right: -50px;
+  animation-duration: 11s;
+  animation-delay: -4s;
+}
+
+.bg-layer .orb:nth-child(3) {
+  width: 150px; height: 150px;
+  background: radial-gradient(circle, rgba(212,175,55,0.08), transparent 70%);
+  bottom: 35%; left: -30px;
+  animation-duration: 18s;
+  animation-delay: -8s;
+}
+
+@keyframes orbFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(25px, -18px) scale(1.08); }
+  100% { transform: translate(-18px, 25px) scale(0.94); }
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ===== CARD ===== */
+.wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 430px;
+  margin: 20px;
+  background: linear-gradient(170deg, var(--bg-card-light), var(--bg-card));
+  border-radius: 28px;
+  padding: 34px 22px 30px;
+  box-shadow:
+    0 25px 70px rgba(0,0,0,0.6),
+    0 0 0 1px var(--border-subtle),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  text-align: center;
+  animation: cardEntry 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardEntry {
+  from { opacity: 0; transform: translateY(35px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ===== PROFILE ===== */
+.profile-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--gold);
+  border-right-color: var(--gold-light);
+  animation: ringSpin 3s linear infinite;
+}
+
+.profile-ring-inner {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  border-bottom-color: rgba(212,175,55,0.35);
+  border-left-color: rgba(246,226,122,0.15);
+  animation: ringSpin 5s linear infinite reverse;
+}
+
+@keyframes ringSpin {
+  to { transform: rotate(360deg); }
+}
+
+.logo {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
+  position: relative;
+  z-index: 2;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #0a1510;
+  display: block;
+}
+
+/* ===== TEXT ===== */
+h1 {
+  margin-top: 18px;
+  font-size: 25px;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.3px;
+}
+
+.tagline {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+/* ===== CTA - Compact ===== */
+.cta-main {
+  margin-top: 18px;
+}
+
+.cta-main a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--bg-deep);
+  text-decoration: none;
+  box-shadow: 0 4px 18px var(--gold-glow);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  animation: ctaPulse 2.2s ease-in-out infinite;
+}
+
+.cta-main a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+
+.cta-main a:hover::after {
+  transform: translateX(100%);
+}
+
+.cta-main a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(212,175,55,0.5);
+}
+
+.cta-main a:active {
+  transform: scale(0.97);
+}
+
+@keyframes ctaPulse {
+  0%, 100% { box-shadow: 0 4px 18px var(--gold-glow); }
+  50%      { box-shadow: 0 4px 30px rgba(212,175,55,0.5), 0 0 0 5px rgba(212,175,55,0.06); }
+}
+
+.cta-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* ===== TIMER ===== */
+.timer-box {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: rgba(212,175,55,0.05);
+  border: 1px dashed rgba(246,226,122,0.2);
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.timer-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(246,226,122,0.03), transparent);
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { transform: translateX(-100%); }
+  50%      { transform: translateX(100%); }
+}
+
+.timer-text {
+  font-size: 11px;
+  color: rgba(246,226,122,0.7);
+  position: relative;
+  z-index: 1;
+}
+
+.timer-count {
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+  display: inline-block;
+  min-width: 16px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.timer-count.tick {
+  transform: scale(1.3);
+}
+
+.timer-progress {
+  margin-top: 7px;
+  height: 3px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.timer-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 3px;
+  transition: width 1s linear;
+  box-shadow: 0 0 6px var(--gold-glow);
+}
+
+/* ===== INFO BOX ===== */
+.info-box {
+  margin-top: 18px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 14px;
+  padding: 16px 18px;
+  text-align: left;
+  border: 1px solid var(--border-subtle);
+  animation: fadeSlideUp 0.6s 0.3s both;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.info-box ul {
+  list-style: none;
+}
+
+.info-box li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  padding: 7px 0;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.info-box li + li {
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.check-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(212,175,55,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.check-icon svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* ===== SECONDARY ROW ===== */
+.cta-row {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.cta-secondary {
+  flex: 1;
+}
+
+.cta-secondary a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--gold-light);
+  text-decoration: none;
+  border: 1.5px solid var(--border-gold);
+  transition: all 0.25s ease;
+}
+
+.cta-secondary a:hover {
+  background: rgba(212,175,55,0.08);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.copy-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 9px;
+  background: rgba(255,255,255,0.03);
+  color: var(--text-muted);
+  border: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: "Poppins", sans-serif;
+}
+
+.copy-btn:hover {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-secondary);
+}
+
+.copy-btn.copied {
+  background: rgba(212,175,55,0.1);
+  border-color: var(--border-gold);
+  color: var(--gold-light);
+}
+
+/* ===== TRUST ===== */
+.trust-dots-row {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.trust-dots {
+  display: flex;
+  gap: 3px;
+}
+
+.trust-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.5;
+  animation: dotPulse 1.5s ease-in-out infinite;
+}
+
+.trust-dot:nth-child(2) { animation-delay: 0.2s; }
+.trust-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50%      { opacity: 1; transform: scale(1.1); }
+}
+
+/* ===== DISCLAIMER ===== */
+.disclaimer {
+  margin-top: 14px;
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  opacity: 0.8;
+}
+
+/* ===== NETAD ===== */
+.netad-btn {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.netad-btn a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(212,175,55,0.15);
+  transition: all 0.25s ease;
+  letter-spacing: 0.2px;
+}
+
+.netad-btn a:hover {
+  background: rgba(212,175,55,0.08);
+  border-color: var(--border-gold);
+}
+
+/* ===== REDIRECT OVERLAY ===== */
+.redirect-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(5, 12, 8, 0.93);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.redirect-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.redirect-card {
+  text-align: center;
+  max-width: 340px;
+  width: 100%;
+  animation: overlayPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes overlayPop {
+  from { opacity: 0; transform: translateY(25px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.redirect-card .r-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  box-shadow: 0 6px 24px var(--gold-glow);
+}
+
+.redirect-card .r-icon svg {
+  width: 24px;
+  height: 24px;
+  color: var(--bg-deep);
+}
+
+.redirect-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.redirect-card p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.redirect-card .ov-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--bg-deep);
+  text-decoration: none;
+  box-shadow: 0 6px 24px var(--gold-glow);
+  transition: all 0.25s ease;
+  animation: ctaPulse 2.2s ease-in-out infinite;
+}
+
+.redirect-card .ov-cta:hover {
+  transform: translateY(-2px);
+}
+
+.redirect-card .ov-cta:active {
+  transform: scale(0.97);
+}
+
+.redirect-card .ov-tg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--gold-light);
+  text-decoration: none;
+  border: 1.5px solid var(--border-gold);
+  transition: all 0.25s ease;
+}
+
+.redirect-card .ov-tg:hover {
+  background: rgba(212,175,55,0.06);
+  border-color: var(--gold);
+}
+
+.redirect-card .ov-copy {
+  margin-top: 12px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: "Poppins", sans-serif;
+}
+
+.redirect-card .ov-copy:hover {
+  background: rgba(255,255,255,0.07);
+  color: var(--text-secondary);
+}
+
+.redirect-card .ov-copy.copied {
+  background: rgba(212,175,55,0.1);
+  border-color: var(--border-gold);
+  color: var(--gold-light);
+}
+
+.redirect-card .ov-hint {
+  margin-top: 14px;
+  font-size: 10px;
+  color: var(--text-muted);
+  opacity: 0.6;
+  line-height: 1.6;
+}
+
+@media (max-width: 460px) {
+  .wrapper {
+    margin: 12px;
+    padding: 26px 16px 22px;
+    border-radius: 22px;
+  }
+  h1 { font-size: 22px; }
+  .cta-row { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+</style>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3611341749013242');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=3611341749013242&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+</head>
+
+<body>
+
+<div class="bg-layer" aria-hidden="true">
+  <div class="orb"></div>
+  <div class="orb"></div>
+  <div class="orb"></div>
+</div>
+
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<div class="wrapper">
+
+  <!-- Profile with spinning ring -->
+  <div class="profile-wrap">
+    <div class="profile-ring"></div>
+    <div class="profile-ring-inner"></div>
+    <div class="logo">
+      <img src="kon.jpg" alt="King Of Nifty">
+    </div>
+  </div>
+
+  <h1>King Of Nifty</h1>
+  <div class="tagline">Learn More &bull; Earn More</div>
+
+  <!-- Main CTA - compact + Subscribe event -->
+  <div class="cta-main">
+    <a href="https://t.me/+gQvOn8_cgP9mY2I1" target="_blank" rel="noopener" onclick="trackSubscribe()">
+      <svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.198 2.433a2.242 2.242 0 0 0-1.022.215l-8.609 3.33c-2.068.8-4.133 1.598-5.724 2.21a405.15 405.15 0 0 1-2.849 1.09c-.42.147-.99.332-1.473.901-.728.855.075 1.644.418 1.955.34.31.7.534 1.01.71l.022.012 4.52 2.576c.379.716.848 1.602 1.19 2.246.207.378.373.677.483.87l.064.112.018.032c.21.37.486.672.85.863.366.192.737.21 1.066.132a1.96 1.96 0 0 0 .653-.295l.005-.004 2.38-1.923 3.024 2.633.018.015a2.08 2.08 0 0 0 1.536.438c.57-.066 1.015-.37 1.288-.695.27-.322.397-.67.456-.903l.003-.014 2.965-13.174c.141-.627.055-1.167-.19-1.574-.243-.404-.63-.637-1.002-.747a2.07 2.07 0 0 0-.562-.074z"/><path d="M14.5 14.5l-2 4" stroke-width="1.5"/></svg>
+      Join Free Telegram Channel
+    </a>
+  </div>
+
+  <!-- Timer -->
+  <div class="timer-box">
+    <div class="timer-text">
+      Auto redirecting in <span id="countdown" class="timer-count">15</span> seconds
+    </div>
+    <div class="timer-progress">
+      <div class="timer-progress-bar" id="progressBar" style="width: 100%"></div>
+    </div>
+  </div>
+
+  <!-- Info box -->
+  <div class="info-box">
+    <ul>
+      <li>
+        <span class="check-icon">
+          <svg viewBox="0 0 12 12" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
         </span>
+        Financial Education & Wealth Mindset
+      </li>
+      <li>
+        <span class="check-icon">
+          <svg viewBox="0 0 12 12" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+        </span>
+        Market Basics & Learning Content
+      </li>
+      <li>
+        <span class="check-icon">
+          <svg viewBox="0 0 12 12" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+        </span>
+        Beginner Friendly Community
+      </li>
+      <li>
+        <span class="check-icon">
+          <svg viewBox="0 0 12 12" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+        </span>
+        No Tips &bull; No Guarantees &bull; Only Learning
+      </li>
+    </ul>
+  </div>
+
+  <!-- Secondary row + Subscribe event on Open App -->
+  <div class="cta-row">
+    <div class="cta-secondary">
+      <a href="tg://join?invite=gQvOn8_cgP9mY2I1" onclick="trackSubscribe()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Open App
       </a>
-      <nav class="main-nav" aria-label="Primary navigation">
-        <a href="#expertise">Expertise</a>
-        <a href="#care">Care</a>
-        <a href="#doctor">Doctor</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="header-action" href="#contact">Book Visit</a>
-    </header>
+    </div>
+    <button class="copy-btn" id="copyBtn" onclick="copyLink()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      Copy Link
+    </button>
+  </div>
 
-    <main>
-      <section class="hero" id="home" aria-label="Neurologist profile">
-        <img src="assets/neurology-hero.png" alt="Neurologist consulting a patient in a modern clinic" />
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-          <p class="eyebrow">Advanced neurological care</p>
-          <h1>Precision diagnosis. Calm guidance. Better brain health.</h1>
-          <p class="hero-copy">
-            A premium neurology practice for patients seeking expert care for stroke, epilepsy,
-            migraine, movement disorders, neuropathy, memory concerns, and complex neurological symptoms.
-          </p>
-          <div class="hero-actions">
-            <a class="btn primary" href="#contact">Schedule Consultation</a>
-            <a class="btn secondary" href="#expertise">View Expertise</a>
-          </div>
-        </div>
-      </section>
+  <div class="trust-dots-row">
+    <span class="trust-dots">
+      <span class="trust-dot"></span>
+      <span class="trust-dot"></span>
+      <span class="trust-dot"></span>
+    </span>
+    Trusted by learners across India
+  </div>
 
-      <section class="trust-band" aria-label="Practice highlights">
-        <div>
-          <strong>18+</strong>
-          <span>Years clinical experience</span>
-        </div>
-        <div>
-          <strong>12k+</strong>
-          <span>Patients evaluated</span>
-        </div>
-        <div>
-          <strong>24 hr</strong>
-          <span>Stroke response guidance</span>
-        </div>
-        <div>
-          <strong>4.9</strong>
-          <span>Patient satisfaction rating</span>
-        </div>
-      </section>
+  <div class="disclaimer">
+    This channel is strictly for educational purposes only.<br>
+    We do not provide investment advice or guaranteed returns.<br>
+    Please consult a financial advisor before making decisions.
+  </div>
 
-      <section class="section intro" id="expertise">
-        <div class="section-heading">
-          <p class="eyebrow">Expertise</p>
-          <h2>Neurological care with clarity, depth, and discretion.</h2>
-        </div>
-        <div class="intro-copy">
-          <p>
-            Dr. Mehta combines detailed clinical evaluation, evidence-based treatment planning,
-            and advanced neurodiagnostics to help patients understand what is happening and what
-            to do next.
-          </p>
-        </div>
-      </section>
+  <div class="netad-btn">
+    <a href="https://t.me/+ifc6dyg-xiA2ZGE1" target="_blank" rel="noopener">
+      Ad Managed by Digital Ads Expert
+    </a>
+  </div>
 
-      <section class="expertise-grid" aria-label="Neurology expertise areas">
-        <article>
-          <span class="icon">01</span>
-          <h3>Stroke & TIA</h3>
-          <p>Rapid evaluation, prevention strategy, risk-factor control, and recovery planning after stroke or transient ischemic attack.</p>
-        </article>
-        <article>
-          <span class="icon">02</span>
-          <h3>Epilepsy & Seizures</h3>
-          <p>Diagnosis, EEG review, medication optimization, lifestyle counseling, and long-term seizure management.</p>
-        </article>
-        <article>
-          <span class="icon">03</span>
-          <h3>Migraine & Headache</h3>
-          <p>Personalized treatment for migraine, cluster headache, tension headache, medication overuse, and facial pain syndromes.</p>
-        </article>
-        <article>
-          <span class="icon">04</span>
-          <h3>Parkinson's & Movement</h3>
-          <p>Care for tremor, Parkinson's disease, dystonia, gait disorders, and medication-related movement changes.</p>
-        </article>
-        <article>
-          <span class="icon">05</span>
-          <h3>Memory & Cognitive Care</h3>
-          <p>Assessment for memory loss, dementia, cognitive decline, sleep-related confusion, and reversible neurological causes.</p>
-        </article>
-        <article>
-          <span class="icon">06</span>
-          <h3>Nerve & Muscle Disorders</h3>
-          <p>Evaluation of neuropathy, numbness, weakness, radiculopathy, myopathy, and neuromuscular conditions.</p>
-        </article>
-      </section>
+</div>
 
-      <section class="section split" id="care">
-        <div class="feature-panel">
-          <p class="eyebrow">Patient journey</p>
-          <h2>Every visit is structured around answers.</h2>
-          <p>
-            From the first consultation to follow-up care, the process is designed to reduce uncertainty,
-            explain options clearly, and build a treatment plan that fits the patient's life.
-          </p>
-          <ul class="check-list">
-            <li>Detailed neurological examination and symptom timeline</li>
-            <li>Review of MRI, CT, EEG, EMG, and laboratory reports</li>
-            <li>Medication planning with prevention and safety counseling</li>
-            <li>Coordinated referrals for rehabilitation or specialty procedures</li>
-          </ul>
-        </div>
-        <div class="care-stack" aria-label="Services">
-          <div>
-            <span>Consultation</span>
-            <strong>Comprehensive neuro evaluation</strong>
-          </div>
-          <div>
-            <span>Diagnostics</span>
-            <strong>EEG, EMG/NCS, neuroimaging review</strong>
-          </div>
-          <div>
-            <span>Treatment</span>
-            <strong>Modern medication and prevention plans</strong>
-          </div>
-          <div>
-            <span>Continuity</span>
-            <strong>Follow-up, monitoring, and family education</strong>
-          </div>
-        </div>
-      </section>
+<!-- Overlay -->
+<div class="redirect-overlay" id="redirectOverlay">
+  <div class="redirect-card">
+    <div class="r-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.198 2.433a2.242 2.242 0 0 0-1.022.215l-8.609 3.33c-2.068.8-4.133 1.598-5.724 2.21a405.15 405.15 0 0 1-2.849 1.09c-.42.147-.99.332-1.473.901-.728.855.075 1.644.418 1.955.34.31.7.534 1.01.71l.022.012 4.52 2.576c.379.716.848 1.602 1.19 2.246.207.378.373.677.483.87l.064.112.018.032c.21.37.486.672.85.863.366.192.737.21 1.066.132a1.96 1.96 0 0 0 .653-.295l.005-.004 2.38-1.923 3.024 2.633.018.015a2.08 2.08 0 0 0 1.536.438c.57-.066 1.015-.37 1.288-.695.27-.322.397-.67.456-.903l.003-.014 2.965-13.174c.141-.627.055-1.167-.19-1.574-.243-.404-.63-.637-1.002-.747a2.07 2.07 0 0 0-.562-.074z"/><path d="M14.5 14.5l-2 4" stroke-width="1.5"/></svg>
+    </div>
+    <h2>You're Almost There!</h2>
+    <p>Tap below to join King Of Nifty's free Telegram channel.</p>
+    <a href="https://t.me/+gQvOn8_cgP9mY2I1" target="_blank" rel="noopener" class="ov-cta" onclick="trackSubscribe()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      Tap to Join Channel
+    </a>
+    <a href="tg://join?invite=gQvOn8_cgP9mY2I1" class="ov-tg" onclick="trackSubscribe()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Open in Telegram App
+    </a>
+    <button class="ov-copy" id="overlayCopyBtn" onclick="copyLinkOverlay()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:3px"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      Copy Link & Open Manually
+    </button>
+    <div class="ov-hint">If nothing happens, copy the link and paste it in your browser or Telegram app</div>
+  </div>
+</div>
 
-      <section class="doctor-section" id="doctor">
-        <div class="doctor-bio">
-          <p class="eyebrow">About the neurologist</p>
-          <h2>Dr. Arjun Mehta, MD, DM Neurology</h2>
-          <p>
-            A board-certified consultant neurologist known for careful diagnosis, warm communication,
-            and treatment plans that balance medical precision with patient comfort.
-          </p>
-          <div class="credentials">
-            <span>MD Internal Medicine</span>
-            <span>DM Neurology</span>
-            <span>Fellowship in Stroke Medicine</span>
-            <span>Member, Indian Academy of Neurology</span>
-          </div>
-        </div>
-        <aside class="quote-card">
-          <p>
-            "The best neurology care begins with listening closely. Symptoms often tell a story
-            before the scan does."
-          </p>
-          <span>Dr. Arjun Mehta</span>
-        </aside>
-      </section>
+<script>
+var TG_WEB = "https://t.me/+gQvOn8_cgP9mY2I1";
+var TG_APP = "tg://join?invite=gQvOn8_cgP9mY2I1";
+var attempted = false;
 
-      <section class="section testimonials" aria-label="Patient testimonials">
-        <div class="section-heading">
-          <p class="eyebrow">Patient experience</p>
-          <h2>Trusted for calm, thorough, and respectful care.</h2>
-        </div>
-        <div class="testimonial-grid">
-          <article>
-            <p>"The consultation was detailed and reassuring. My migraine plan finally made sense."</p>
-            <span>Patient with chronic migraine</span>
-          </article>
-          <article>
-            <p>"He explained the stroke risk clearly and helped our family understand every next step."</p>
-            <span>Family consultation</span>
-          </article>
-          <article>
-            <p>"Professional, patient, and extremely thorough with my father's memory assessment."</p>
-            <span>Caregiver feedback</span>
-          </article>
-        </div>
-      </section>
+/* ===== Pixel Events ===== */
+function trackSubscribe() {
+  if (typeof fbq === "function") fbq("track", "Subscribe");
+}
 
-      <section class="contact-section" id="contact">
-        <div>
-          <p class="eyebrow">Appointments</p>
-          <h2>Book a consultation with the neurology clinic.</h2>
-          <p>
-            Share your symptoms, reports, and preferred visit time. The clinic team will confirm
-            availability and guide you on what to bring.
-          </p>
-        </div>
-        <form class="contact-form" aria-label="Appointment request form">
-          <label>
-            Full name
-            <input type="text" name="name" placeholder="Your name" />
-          </label>
-          <label>
-            Phone number
-            <input type="tel" name="phone" placeholder="+91 98765 43210" />
-          </label>
-          <label>
-            Main concern
-            <select name="concern">
-              <option>Migraine or headache</option>
-              <option>Stroke or TIA</option>
-              <option>Seizure or epilepsy</option>
-              <option>Memory concern</option>
-              <option>Numbness or weakness</option>
-              <option>Other neurological symptom</option>
-            </select>
-          </label>
-          <label>
-            Message
-            <textarea name="message" rows="4" placeholder="Briefly describe your symptoms"></textarea>
-          </label>
-          <button type="submit">Request Appointment</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
-      </section>
-    </main>
+function trackLead() {
+  if (typeof fbq === "function") fbq("track", "Lead");
+}
 
-    <footer class="site-footer">
-      <div>
-        <strong>Dr. Arjun Mehta Neurology</strong>
-        <span>Premium neurological consultation and long-term care.</span>
-      </div>
-      <div>
-        <span>Mon-Sat, 9:00 AM - 6:00 PM</span>
-        <span>NeuroCare Center, Medical District</span>
-        <span>+91 98765 43210</span>
-      </div>
-    </footer>
-    <script>
-      const form = document.querySelector(".contact-form");
-      const status = document.querySelector(".form-status");
+/* ===== Copy ===== */
+function copyLink() { doCopy(TG_WEB, document.getElementById("copyBtn")); }
+function copyLinkOverlay() { doCopy(TG_WEB, document.getElementById("overlayCopyBtn")); }
 
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        status.textContent = "Thank you. The clinic team will contact you to confirm the appointment.";
-        form.reset();
-      });
-    </script>
-  </body>
+function doCopy(text, btn) {
+  var done = function() {
+    var o = btn.innerHTML;
+    btn.classList.add("copied");
+    btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:3px"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
+    setTimeout(function() { btn.innerHTML = o; btn.classList.remove("copied"); }, 2000);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function() { fbCopy(text, btn, done); });
+  } else {
+    fbCopy(text, btn, done);
+  }
+}
+
+function fbCopy(text, btn, done) {
+  var t = document.createElement("textarea");
+  t.value = text;
+  t.style.cssText = "position:fixed;left:-9999px";
+  document.body.appendChild(t);
+  t.select();
+  try { document.execCommand("copy"); done(); } catch(e) { btn.textContent = "Failed"; }
+  document.body.removeChild(t);
+}
+
+/* ===== Timer + Redirect ===== */
+(function() {
+  var TOTAL = 15, s = TOTAL;
+  var cd = document.getElementById("countdown");
+  var pb = document.getElementById("progressBar");
+  var ov = document.getElementById("redirectOverlay");
+
+  var t = setInterval(function() {
+    s--;
+    if (cd) { cd.textContent = s; cd.classList.add("tick"); setTimeout(function() { cd.classList.remove("tick"); }, 300); }
+    if (pb) pb.style.width = Math.max(0, (s / TOTAL) * 100) + "%";
+    if (s <= 0) { clearInterval(t); trackLead(); doRedirect(ov); }
+  }, 1000);
+})();
+
+function doRedirect(ov) {
+  if (attempted) return;
+  attempted = true;
+
+  /* Try tg:// via iframe */
+  var f = document.createElement("iframe");
+  f.style.display = "none";
+  f.src = TG_APP;
+  document.body.appendChild(f);
+
+  /* Try window.location */
+  setTimeout(function() { window.location.href = TG_WEB; }, 300);
+
+  /* Fallback: overlay with tap button */
+  setTimeout(function() {
+    if (f.parentNode) f.parentNode.removeChild(f);
+    if (ov) ov.classList.add("active");
+  }, 2000);
+}
+
+/* ===== Particles ===== */
+(function() {
+  var c = document.getElementById("particles");
+  var ctx = c.getContext("2d");
+  var pts = [];
+  function resize() { c.width = innerWidth; c.height = innerHeight; }
+  resize();
+  addEventListener("resize", resize);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  function P() { this.r(); }
+  P.prototype.r = function() {
+    this.x = Math.random() * c.width;
+    this.y = Math.random() * c.height;
+    this.s = Math.random() * 1.8 + 0.4;
+    this.dx = (Math.random() - 0.5) * 0.25;
+    this.dy = (Math.random() - 0.5) * 0.25;
+    this.o = Math.random() * 0.25 + 0.04;
+    this.p = Math.random() * 6.28;
+    this.ps = Math.random() * 0.015 + 0.005;
+  };
+  P.prototype.u = function() {
+    this.x += this.dx; this.y += this.dy; this.p += this.ps;
+    if (this.x < -10 || this.x > c.width + 10 || this.y < -10 || this.y > c.height + 10) this.r();
+  };
+  P.prototype.d = function() {
+    var a = this.o * (0.5 + 0.5 * Math.sin(this.p));
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, Math.max(0.1, this.s), 0, 6.28);
+    ctx.fillStyle = "rgba(212,175,55," + a + ")";
+    ctx.fill();
+  };
+
+  for (var i = 0; i < 30; i++) pts.push(new P());
+  (function loop() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    for (var i = 0; i < pts.length; i++) { pts[i].u(); pts[i].d(); }
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+
+</body>
 </html>
